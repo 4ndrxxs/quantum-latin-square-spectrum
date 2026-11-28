@@ -40,6 +40,12 @@ At order six, Xu constructed five of the six counts listed as uncertain in Table
 
 Yuankai Guo established the order-seven spectrum and published Lean certificates for 24–42 and 45. This proof uses his certificates for 24–40 and 42 from revision `e576b6a`. The adapted sources retain his attribution. Their changes update the import paths and Lean’s elaboration heartbeat limit. [Guo’s archived paper and certificates](https://doi.org/10.5281/zenodo.22852780) · [Pinned upstream source](https://github.com/Theophilus1030/QLS7/tree/e576b6acd562601fe22890d0a399f0f563e4dbd4) · [Order-seven proof](Quantum/SmallSeven.lean#L48) · [Apache License 2.0](Quantum/SmallSevenGuo/LICENSE)
 
+## English manuscript
+
+The manuscript gives the proof for all orders at least six. Donahue also announced the full spectrum in November 2026. Zhang's archive gives additional exact constructions. [Donahue's dated release](https://github.com/0thernes/quantum-latin-design-frontier/tree/4c3b6df264f6bd45dd5d6c08aba0eca14299e9f1) · [Zhang's archive](https://doi.org/10.5281/zenodo.24597972)
+
+[Read the manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/spectra.tex)
+
 ## Verify in Lean
 
 With Lean installed through Elan, run the following commands from the repository root. The project pins Lean and mathlib to `v4.36.0`. The build imports the theorem and prints its axiom dependencies. The last command rechecks the module that declares it. [Toolchain](lean-toolchain) · [Dependency lock](lake-manifest.json) · [Build entry point](Result.lean)

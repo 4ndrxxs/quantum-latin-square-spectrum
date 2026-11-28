@@ -1,0 +1,49 @@
+\section{Maximal hypercubes over the real and complex numbers}
+
+A quantum Latin hypercube of order \(q\) and dimension \(d\) assigns a unit vector to each element of \((\Z/q)^d\). Every axis-parallel line must be a basis of the ambient \(q\)-space. Lv and Cao give maximal complex examples for \(q\ge d+2\) and for every cube of order at least four \cite{lv}. The following construction also covers \(d\ge4,\ 4\le q\le d+1\).
+\begin{theorem}
+For every \(q\ge4\) and \(d\ge1\) there is a real quantum Latin hypercube of order \(q\) with \(q^d\) different real rays. Its complexification has \(q^d\) different complex rays.
+\end{theorem}
+\begin{proof}
+For \(q\ge5\) use a real algebra with one quaternionic factor, one scalar \(\C\) for every nonreal conjugate frequency pair \(\{k,-k\}\) outside \(\{\pm1,\pm2\}\) modulo \(q\), and one scalar \(\R\) for each self-conjugate frequency. The real dimension is \(q\). Give the quaternion factor its ordinary real inner product with weight four, and give the complex and real scalar factors their real inner products with weights two and one. Represent a quaternion by
+\[
+ \begin{pmatrix}\alpha&-\bar\beta\\\beta&\bar\alpha\end{pmatrix}.
+\]
+For \(x\bmod q\), take the unit quaternion with first column
+\(2^{-1/2}(\omega^x,\omega^{2x})^\mathsf T\), and place \(\omega^{kx}\) in each scalar coordinate with representative \(k\). Call the resulting unitary \(W_x\). Its quaternion component contributes the four characters of frequencies \(\pm1,\pm2\) to \(\langle W_x,W_y\rangle\). The other factors supply the remaining characters. Thus \(q^{-1/2}W_x\) is an orthonormal basis. For \(q=4\) instead take the quaternion basis \(1,\mathrm i,\mathrm j,\mathrm k\), each multiplied on the right by \((1+2\mathrm j)/\sqrt5\). With weight four this is again an orthogonal unitary basis of norm \(2\). Its first-column ratios \(\beta/\alpha\) are \(2,-2,-1/2,1/2\), all different.
+
+Starting from the identity, let \(A_a\) be an array of unitaries carrying the invariant that the first columns of their quaternion matrices \(P_a\) are pairwise complex-projectively distinct. To add an axis use \(A_{a,x}=A_a D_u W_x\), where \(D_u\) has quaternion component \(\mathrm{diag}(u,\bar u)\), \(|u|=1\), and all scalar factors one. Multiplication on either side by any of these unitaries is a real isometry. Hence all old and new lines are bases after normalization. Write \(\rho_x=\beta_x/\alpha_x\). Up to a nonzero scalar the new first column is \(P_ae_1+z\rho_xP_ae_2\), where \(z=\bar u/u\) ranges over the unit circle. For distinct old indices \(a,b\) the determinant of two such columns is a polynomial in \(z\) of degree at most two with nonzero constant term. For equal old indices and \(x\ne y\), the determinant is \(z(\rho_y-\rho_x)\det P_a\ne0\). Avoiding finitely many roots preserves the invariant. Distinct first-column rays imply distinct full real rays, and complex proportionality of two nonzero real vectors already implies real proportionality.
+\end{proof}
+
+\section{Symmetric and pandiagonal constraints}
+
+Call a square symmetric if the rays at \((i,j)\) and \((j,i)\) coincide. Cell rephasing then gives equal unit representatives in the transposed positions.
+\begin{proposition}
+In orders one through five the symmetric spectra are \(\{1\},\{2\},\{3\},\{4,6\},\{5\}\).
+\end{proposition}
+\begin{proof}
+Make the first row the coordinate basis. For \(i\ne j>0\), cell \(ij\) avoids coordinates \(i,j\). If all off-diagonal cells of a given row are axes, the diagonal cell is its missing axis. This proves the assertion up to order three. At order four, the possible supports of \(v_{12},v_{13},v_{23}\) are \(\{0,3\},\{0,2\},\{0,1\}\). Orthogonality allows at most one of these vectors to have a nonzero zeroth component. If, say, it is \(v_{12}\), the other two vectors lie on \(e_2,e_1\), respectively. Rows 1 and 2 have the same three off-diagonal rays, and hence the same fourth ray. There are at most six rays. Writing \(u=(3e_0+4e_3)/5,\ v=(4e_0-3e_3)/5\), the rows
+\[
+ (e_0,e_1,e_2,e_3),\quad(e_1,v,u,e_2),\quad
+ (e_2,u,v,e_1),\quad(e_3,e_2,e_1,e_0)
+\]
+realize six. Classical symmetric cyclic squares attain every lower endpoint.
+
+At order five label the six off-diagonal entries on positive indices by the edges \(e\) of \(K_4\). Call an edge active when its coefficient at 0 is nonzero. For vertex \(l\), the three edges of the triangle omitting \(l\) meet pairwise and their allowed supports intersect only on \(0,l\). Their projections onto these two coordinates are pairwise orthogonal. Hence at most two of the edges are active, at most one inactive edge contributes at \(l\), and none can do so if two edges are active. With \(m\) active edges and \(t\) triangles containing two, the \(6-m\) inactive edges each require some nonzero coordinate and have at most \(4-t\) available between them. Thus \(t\le m-2\). The active graph is triangle-free. For \(m=3\) it is a star or a path and \(t\ge2\). For \(m=4\) it is a cycle with \(t=4\). No larger triangle-free graph exists on four vertices. The inequality therefore forces two disjoint active edges. Every triangle has one of them, and its one available inactive component must be used to accommodate the four inactive edges. The active component at \(l\) consequently vanishes. Each active vector is a multiple of \(e_0\), and every inactive edge receives just one nonzero coordinate. All rays are axes.
+\end{proof}
+Zhang and Cao asserted the classical cardinality throughout these five orders in the introduction to \cite{sym}. The six-ray example at order four has published predecessors, including \cite[Lemma 2.1]{zwj} and \cite[equation (1.1)]{cunden}. Their higher-order theorems concern different parameters.
+
+For comparison, a pandiagonal square requires bases on all cyclic diagonals of slopes \(+1,-1\), in addition to the physical rows and columns. None exists at orders \(2,3,4,6\). At order two all four cells are pairwise constrained. At orders three and six, the nine cells of the embedded \((\Z/3)^2\) are pairwise constrained, because horizontal, vertical and the two diagonal directions exhaust the nonzero differences there. At order four the eight cells \((i,i+2j)\), \(i\bmod4,\ j\bmod2\), are pairwise constrained. Indeed for odd row difference a same-parity column difference is one of its two signs, and for row difference two the column difference is zero or two. Each case produces more than \(n\) pairwise orthogonal vectors.
+
+When \(n=3m\), every residue subarray has a precise frame bound. For \(a,b\bmod3\), the four directions on the quotient satisfy
+\[
+ [r=a]+[c=b]+[c-r=b-a]+[c+r=b+a]=1+3[r=a,\,c=b].
+\]
+Multiplying by \(|\langle w,v_{rc}\rangle|^2\) and summing gives
+\(\sum_{r=a,\ c=b\bmod3}|\langle w,v_{rc}\rangle|^2=m\|w\|^2/3\). In particular at order nine these nine-vector subarrays are bases. These necessary conditions leave existence at order nine unresolved here.
+
+For the ordinary two-diagonal condition we also give exact maximal examples at \(8,12,24,48\). At eight the supplement supplies two order-eight Butson matrices and two orthogonal transversals in their row-product square. Their column permutations, after arranging the first transversal as the diagonal, differ by a fixed-point-free involution, so a common row and column reordering makes the other the antidiagonal. At \(n=12,24,48\) take \(G=(\Z/2)^h\times\Z/3\) of size \(n\) and pair its characters with its elements. The supplied maps \(f\) fix zero, and both \(f\) and \(x\mapsto x+f(x)\) are permutations. Put
+\[
+             v_{a,b}(x)=n^{-1/2}\chi_a(x)\chi_b(f(x)).
+\]
+The row, column and diagonal bases follow from character orthogonality. Index opposite array positions by \(a\) and \(a+h_0\) for a fixed involution \(h_0\) in the character group. The opposite diagonal then differs from the main diagonal by the common coordinate phase \(\chi_{h_0}(f(x))\). The tables verify that all elements of \(G\) are sums of at most two defects \(f(x+y)-f(x)-f(y)\). If two cells coincide projectively, their common coordinate at zero fixes the scalar, and character differences \(A,B\) satisfy \(A(x)B(f(x))=1\) for all \(x\). Thus \(B\) is trivial on all defects, hence everywhere, and \(A\) too is trivial. This proves maximal cardinality.

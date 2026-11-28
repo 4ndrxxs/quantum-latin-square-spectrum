@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\input{quantum-preamble}
+\title{Ray cardinalities of quantum Latin squares and quantum Sudoku}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every \(n\ge6\), a quantum Latin square of order \(n\) with exactly \(c\) complex projective rays exists if and only if \(n\le c\le n^2\) and \(c\ne n+1\). The construction supplies the outstanding orders \(9,11,23\) in the spectrum of Zhang, Lv and Cao. A Fourier construction gives, in every size \(q\ge5\), a punctured square whose \(q(q-1)\) entries are projectively distinct. Layering ordinary quantum Latin squares yields the full Sudoku spectrum \([N^2,N^4]\setminus\{N^2+1\}\) for every block side \(N\ge4\). For block side three we give 68 exact cardinality witnesses. Under the additional requirement that both diagonals be bases, the order-six Latin spectrum is precisely \(\{6,8,10,12\}\). The universal statements and finite constructions have Lean proofs.
+\end{abstract}
+
+\section{The Latin spectrum}
+
+A quantum Latin square of order \(n\) is an \(n\times n\) array of unit vectors of \(\C^n\) in which each row and column is an orthonormal basis \cite{musto}. Its cardinality is the number of distinct lines \(\C v\) among its entries. Write \(S(n)\) for the set of attainable cardinalities and
+\[
+ D(l,u)=\{l\}\cup\{l+2,\ldots,u\}.
+\]
+A first row gives \(n\) different rays. If there were exactly one further ray, any row containing it would share \(n-1\) rays with the first row. Their one-dimensional orthogonal complement would force the remaining rays to coincide. Thus \(S(n)\subseteq D(n,n^2)\).
+
+\begin{theorem}\label{latin}
+For every integer \(n\ge6\), \(S(n)=D(n,n^2)\).
+\end{theorem}
+
+Zhang, Lv and Cao proved this for \(n\ge8\) outside \(9,11,23\) \cite{zhang}. The last order-six cardinality, 29, was supplied by Das and Kumar \cite{das}. Guo gave a complete order-seven construction and formal proof \cite{guo}. We give a uniform induction, with those two orders and four additional finite base orders. The order-nine, eleven and twenty-three conclusions address the exceptions in \cite[Table 6]{zhang}. In particular, order nine attains \(34,60,61,62,65,66,67,68,69,70,71,73,74\), and order twenty-three attains \(528\).
+
+Donahue's November 2026 manuscript also states the spectrum for every
+\(n\ge6\) \cite{donahue}. Zhang's public archive supplies separate
+witnesses at orders nine and twenty-three and for five specified counts
+at order eleven \cite{zhangarchive}. Our final Lean theorem quantifies
+over the actual arrays of complex vectors and their projective rays.
+
+\begin{lemma}\label{union}
+Suppose \(S(s)=D(s,s^2)\), with \(s\ge3\). The union of the ray sets of two order-\(s\) squares can have any size in \(D(s,2s^2)\). If the squares are required to have the same ordered coordinate basis as first row, their union can have any size in \(D(s,2s^2-s)\).
+\end{lemma}
+\begin{proof}
+Any finite ray set can be moved off a second finite ray set by a unitary. Indeed, for each source and target ray the unitaries mapping one to the other form a proper closed set with empty interior: rotate the image ray in a two-dimensional plane through it. A finite union of these sets has empty interior.
+
+For the based version, put both first rows in the prescribed coordinates by isometries. Apply \(\mathrm{diag}(1,z,\ldots,z^{s-1})\) to the second square, with \(|z|=1\), and restore its first-row representatives by cell phases. If a ray has two nonzero coordinates \(i\ne j\), collision with a fixed target forces \(z^{i-j}\) to have a specified value. Finitely many prohibited phases suffice for all pairs. The intersection then consists of exactly the \(s\) axes.
+
+Using two copies of the same square realizes \(D(s,s^2)\). Using disjoint copies realizes the sumset \(D(s,s^2)+D(s,s^2)=D(2s,2s^2)\). The based construction realizes this sumset translated by \(-s\). Here and below the sum of \(k\) copies of \(D(l,u)\), when \(u-l\ge3\), equals \(D(kl,ku)\). After translation by \(-kl\), the sums using exactly \(j\) positive summands fill \([2j,j(u-l)]\), and successive such intervals abut for \(j\ge1\). Taking the union with the duplicated cases proves both assertions.
+\end{proof}
+
+\begin{lemma}\label{punct}
+For each \(q\ge5\) there exists a \(q\times q\) array without its main diagonal in \(\C^{q-1}\) whose rows and columns are orthonormal bases and whose \(q(q-1)\) entries have different rays.
+\end{lemma}
+\begin{proof}
+First let \(q\ne6\). Choose a unit \(a\bmod q\) with \(1<a<q-1\): take \(2\) for odd \(q\), \(q/2-1\) for \(4\mid q\), and \(q/2-2\) otherwise. Write \(\omega=\exp(2\pi\mathrm i/q)\) and \(R=(\Z/q)\setminus\{0,1,a,a+1\}\).
+Equip \(M_2(\C)\oplus\C^{R}\) with inner product \(2\Tr(P^*Q)+\sum_{k\in R}\bar s_k t_k\). Put
+\[
+ W_i=\left(2^{-1/2}\begin{pmatrix}1&\omega^i\\
+ \omega^{ai}&-\omega^{(a+1)i}\end{pmatrix},
+ (\omega^{ki})_{k\in R}\right).
+\]
+These are unitaries, and \(\langle W_i,W_j\rangle=\sum_{k\bmod q}\omega^{k(j-i)}=q\delta_{ij}\).
+The entries \(V_{ij}=q^{-1/2}W_iW_j^*\) give a square with constant diagonal. Left and right unitary multiplication preserve the inner product and taking adjoints preserves orthogonality. Deleting the diagonal gives the required bases in the orthogonal complement of the identity.
+
+Let \(d=i-j\ne0\) and \(t=\omega^d\). The matrix component of \(2\sqrt q\,V_{ij}\) is
+\[
+ \begin{pmatrix}
+ 1+t&(1-t)\omega^{-aj}\\
+ (1-t)\omega^{ai}&(1+t)t^a
+ \end{pmatrix}.
+\]
+Its two diagonal entries determine \(t\) projectively, by their ratio when \(t\ne-1\) and their vanishing otherwise. Since \(R\ne\varnothing\), a scalar coordinate \(\omega^{kd}\) fixes the proportionality factor between candidates with this \(d\). The lower left entry now gives \(i\), and hence \(j\).
+For \(q=6\), use the six exponent rows
+\[
+ 000000,\quad001122,\quad010221,\quad012012,\quad022101,\quad021210
+\]
+over the cube roots of unity. Their ordered entrywise quotients give the same constant-diagonal construction. Each nonzero row difference modulo \(3\) contains each residue twice. The 30 ordered differences are distinct, and their first entries vanish, so proportional quotients coincide only for identical differences.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{latin}]
+For \(6\le n\le11\), exact constructions for each element of \(D(n,n^2)\) form the finite base. The supplement supplies a check for every ray count and Gram identity, including Guo's order-seven certificates. The counts in successive orders are \(30,42,56,72,90,110\). One frequent construction takes rows of two complex Hadamard matrices \(A,B\): the cell \((i,j)\) is their coordinatewise row product divided by \(\sqrt n\). Each fixed factor acts by a diagonal unitary. For roots of unity, quotienting by the first coordinate reduces every ray comparison to equality of exponent vectors. Some finite exponent tables come from the Butson classification of Lampio, Östergård and Szöllősi \cite{lampio}. Other base cases use orthogonal block arrays or exact algebraic coordinates. The order-nine cases \(34,61,67\) can use the odd layout below with respective cardinality contributions \((25,9),(45,16),(45,22)\) from its two subspaces. The finite data are part of the proof.
+
+For \(n=2m\ge12\), split the ambient space into two orthogonal \(m\)-spaces. Fill the two diagonal \(m\times m\) blocks by squares in the first summand and the remaining blocks by squares in the second. Each physical row and column is a union of bases of the two summands. Lemma~\ref{union} and the sumset identity give \(D(2m,4m^2)\).
+
+For \(n=2m+1\ge13\), put \(q=m+1\) and use summands \(U,V\) of dimensions \(q,m\). Partition row and column sizes as \(m,q\). Place a full \(m\)-square in \(V\) in the upper left. Use two based \(q\)-squares in \(U\) for the upper right and lower left, deleting their first rows and transposing the lower-left rectangle. In the lower right put \(e_j\in U\) at \((j,j)\) and a punctured \(q\)-array in \(V\) elsewhere. The diagonal entries restore exactly the missing vector in every column of the upper-right rectangle and in every row of the lower-left one. All physical lines are bases. The \(U\)-contribution has range \(D(q,2q^2-q)\). The \(V\)-contribution can be \(m\), by using coordinate arrays with punctured symbols \(j-i\bmod q\). It can also be \(m^2+q(q-1)=2m^2+m\), by taking a maximal \(m\)-square and moving the array of Lemma~\ref{punct} off its rays. These two translates cover \(D(2m+1,(2m+1)^2)\): the second starts at \(2m^2+2m+1\) and its single missing successor lies below the first upper endpoint \(2m^2+4m+1\). Strong induction finishes the proof.
+\end{proof}
+
+\section{Sudoku cardinalities}
+
+A Sudoku of block side \(N\) is an \(N^2\times N^2\) array. Its \(N^2\) disjoint blocks are \(N\times N\). A quantum Sudoku requires that each row, column and block form an orthonormal basis of \(\C^{N^2}\). Paczos et al.\ determined the spectrum \(\{4,6,8,16\}\) for \(N=2\), and constructed the maximum \(N^4\) for every \(N\) \cite{paczos}.
+
+\begin{theorem}\label{sudoku}
+For every \(N\ge4\) the quantum Sudoku spectrum equals \(D(N^2,N^4)\). For \(N=3\), every element of \(D(9,81)\) other than \(65,67,73,74\) has an exact witness.
+\end{theorem}
+\begin{proof}
+The row argument preceding Theorem~\ref{latin} gives the upper bound and the excluded successor. Write \(\C^{N^2}=\bigoplus_{y\bmod N} H_y\) with \(\dim H_y=N\). For each \(y,i\) choose a square \(F_{y,i}\) in \(H_y\). At physical row \((i,a)\), column \((j,b)\), put
+\[
+                   F_{i+b,i}(a,j)\in H_{i+b}.
+\]
+Along a row, \(b\) selects the summand and \(j\) runs through a basis. Along a column, \(i\) selects the summand and \(a\) runs through a basis. Within a block \((i,j)\), the roles are played by \(b,a\). The cardinality is thus the sum over \(y\) of the union sizes of the \(N\) squares in \(H_y\).
+
+For \(N\ge6\), a union of \(j\) disjoint square ray sets has spectrum containing \(D(jN,jN^2)\), by Theorem~\ref{latin} and the sumset calculation. The remaining \(N-j\) squares may duplicate one of these. The intervals for \(1\le j\le N\) overlap sufficiently to fill \(D(N,N^3)\), since \(jN^2\ge(j+1)N+1\). Summing over the \(N\) summands yields \(D(N^2,N^4)\).
+
+For \(N=4,5\) the following sets \(E_N\) consist of verified sizes of unions of two squares:
+\begin{align*}
+ E_4&=\{4,6,7,9,13,15,19,23,25,29,30,31,32\},\\
+ E_5&=\{5,7,8,9,11,13,14,21,23,25,29,33,37,41,44,45,47,49,50\}.
+\end{align*}
+Direct integer addition gives \(D(4,64)\subseteq E_4\cup(E_4+E_4)\). Likewise \(D(5,125)\) lies in \(E_5\cup(E_5+E_5)\cup(E_5+E_5+\{25\})\). The last summand uses a single maximal square of order five. Disjoint unions are realized by unitary rotation, and duplication fills surplus positions. For \(N=3\), the supplement gives 68 exact \(9\times9\) arrays over projective coordinates in \(\Q(\sqrt{-3})\). Each Gram condition and cardinality is checked directly. The four listed values remain undecided by this construction.
+\end{proof}
+
+\section{Two diagonal bases at order six}
+
+Huang and Li study squares whose main and opposite diagonals are orthonormal bases and leave maximal cardinality at order six open \cite{huang}.
+\begin{theorem}
+The possible cardinalities of a diagonal quantum Latin square of order six are \(6,8,10,12\).
+\end{theorem}
+\begin{proof}
+Replace cells by their rank-one projections. Pair row and column indices as \((0,5),(1,4),(2,3)\), giving nine \(2\times2\) tiles. Write \(A_{ij}\) for the sum of each tile's projections and put \(P_i=A_{ii}\). Each \(P_i\) is a rank-four projection: cells in a diagonal tile share a row, a column, or one of the two diagonals. The two diagonal bases give \(\sum_iP_i=2\Id\). Hence the rank-two projections \(X_i=\Id-P_i\) sum to \(\Id\) and are pairwise orthogonal, by positivity.
+
+Each tile row and tile column has sum \(2\Id\). For distinct \(i,j,k\) these equations imply \(A_{ij}+A_{ji}=2P_k\), by adding tile rows \(i,j\) and subtracting tile column \(k\). Positivity places each involved cell in \(\ran P_k\). For opposite projections \(u,v\) in tile \(ij\), \(uP_iv=0\): each of the four summands in \(P_i\) is in the physical row of either \(u\) or \(v\). Similarly \(uP_jv=0\) by columns. Now \(P_i+P_j=2\Id-P_k\) gives \(uv=0\). Thus every tile is a basis of the corresponding four-dimensional summand.
+
+In a physical row, group cells by tile and index the three resulting pair projections \(B_i\) by their missing space \(X_i\). Then \(\sum B_i=\Id\) and \(B_iX_i=0\). For \(a\ne b\), \(B_aX_jB_b=0\) if \(j=a,b\), and also for the third index because \(X_j=\Id-X_a-X_b\). Hence every \(B_i\) commutes with every \(X_j\). The same holds for column pairs. The row-pair and column-pair projections in a tile multiply to their common cell. Every cell therefore belongs to exactly one of the three rank-two sectors.
+
+In one sector the three omitted tiles are a transversal, and the six occupied tiles form a six-cycle under common tile row or column. Each occupied tile contains two sector lines, an unordered basis. If these two cells occupy different physical rows, the neighboring tile in the same tile row has the same basis: the sector has dimension two, and the other cell in either physical row must be the orthogonal mate. Different physical columns give the corresponding assertion for column neighbors. Each vertex consequently has a neighbor with its basis. If there were three bases, each would occupy a distinct adjacent pair. The two occupied diagonal tiles are opposite vertices, so they would have different bases. At each of them the other neighbor has a different basis, forcing the two cells into one local row or one local column. Hence each occupied diagonal tile meets the main diagonal in a sector cell. These two cells form a single sector basis on that diagonal, forcing the two tile bases to agree. This contradiction leaves one or two bases per sector. Two distinct bases in dimension two share no ray. The total is a sum of three terms from \(\{2,4\}\).
+
+For attainment, start with the classical rows \(012345,523104,405213,231450,140532,354021\). Independently rotate the two symbols \((0,3),(1,5),(2,4)\) on their respective subsquares with row pairs \((2,3),(1,4),(0,5)\) and column pairs \((1,5),(0,3),(2,4)\). Use the basis \((3e_a+4e_b,4e_a-3e_b)/5\). Each affected line receives a whole basis change. Each rotation adds two rays.
+\end{proof}
+
+\input{array-variants}
+
+\section*{Computational supplement}
+The source archive contains the exact vectors, finite projective and Gram checkers, and Lean declarations in \file{Quantum/Spectrum.lean}, \file{Quantum/SudokuSpectrum.lean}, \file{Quantum/SudokuNine/Complete.lean} and \file{Quantum/DiagonalSixSpectrum.lean}. The independent script \file{physics/hypercubes/check_punctures.py} accepts any list of integers \(q\ge5\). The archive guide gives the toolchain and replay commands. Finite checks use exact integer or cyclotomic arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{donahue} A. S. Donahue, \emph{Quantum Latin Design Frontier}, 27 November 2026. \href{https://github.com/0thernes/quantum-latin-design-frontier/tree/4c3b6df264f6bd45dd5d6c08aba0eca14299e9f1}{Research release}.
+\bibitem{zhangarchive} Y. Zhang, exact constructions for quantum Latin square spectra, 27 November 2026. \href{https://doi.org/10.5281/zenodo.24597972}{Zenodo archive}.
+\bibitem{musto} B. Musto and J. Vicary, Quantum Latin squares and unitary error bases, \emph{Quantum Inf. Comput.} \textbf{16} (2016), 1318--1332. \href{https://arxiv.org/abs/1504.02715}{arXiv:1504.02715}.
+\bibitem{zhang} Y. Zhang, M. Lv and H. Cao, On the possible cardinalities of quantum Latin squares, \href{https://arxiv.org/abs/2607.19969v2}{arXiv:2607.19969v2} (2026).
+\bibitem{das} A. P. Das and D. Kumar, A quantum Latin square of order six with cardinality 29, \href{https://arxiv.org/abs/2608.12607}{arXiv:2608.12607} (2026).
+\bibitem{guo} Y. Guo, The cardinality spectrum of quantum Latin squares of order seven, \href{https://zenodo.org/records/22852780}{Zenodo record 22852780} (2026).
+\bibitem{paczos} J. Paczos, M. Wierzbiński, G. Rajchel-Mieldzioć, A. Burchardt and K. Życzkowski, Genuinely quantum SudoQ and its cardinality, \emph{Phys. Rev. A} \textbf{104} (2021), 042423. \href{https://doi.org/10.1103/PhysRevA.104.042423}{doi:10.1103/PhysRevA.104.042423}.
+\bibitem{lampio} P. H. J. Lampio, P. R. J. Östergård and F. Szöllősi, Orderly generation of Butson Hadamard matrices, \href{https://arxiv.org/abs/1707.02287}{arXiv:1707.02287} (2017).
+\bibitem{huang} L. Huang and Y. Li, The existence of diagonal quantum Latin squares with maximum cardinality, \href{https://arxiv.org/abs/2606.27758}{arXiv:2606.27758} (2026).
+\input{spectra-variants-references}
+\end{thebibliography}
+\end{document}
